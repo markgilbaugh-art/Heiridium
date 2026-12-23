@@ -14,7 +14,7 @@ import {
 
 const initial: FormState = { status: "idle" };
 
-export function ConsultationForm({ article = "" }: { article?: string }) {
+export function ConsultationForm({ article = "", initialMessage = "" }: { article?: string; initialMessage?: string }) {
   const [state, action] = useActionState(submitConsultation, initial);
   const e = state.fieldErrors ?? {};
   const tracked = useRef(false);
@@ -135,7 +135,7 @@ export function ConsultationForm({ article = "" }: { article?: string }) {
             <option>Prefer not to say</option>
           </select>
         </Field>
-        <Field
+        {!initialMessage && <Field
           id="timeline"
           label="When might you consider a transition?"
           optional
@@ -155,10 +155,10 @@ export function ConsultationForm({ article = "" }: { article?: string }) {
             <option>5+ years</option>
             <option>Not sure yet</option>
           </select>
-        </Field>
+        </Field>}
       </div>
       <Field id="message" label="What would you like to discuss?" optional>
-        <textarea id="message" name="message" rows={5} className={inputClass} />
+        <textarea defaultValue={initialMessage} id="message" name="message" rows={5} className={inputClass} />
       </Field>
       <p className="text-sm text-muted-foreground">
         Please do not include financial statements or tax documents here. If we

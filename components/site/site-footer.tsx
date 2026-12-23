@@ -19,8 +19,7 @@ export function SiteFooter() {
           <div className="max-w-sm">
             <Logo />
             <p className="mt-6 text-sm leading-relaxed">
-              Advisory for business-owning families: stronger profit, ready-to-transfer companies, and wealth built to
-              last for generations.
+              Executive guidance for business owners on people, technology and long-term planning.
             </p>
             <Link href="/contact" className="mt-6 inline-block text-sm text-gold-soft underline-offset-4 hover:underline">
               Schedule a Private Conversation
@@ -30,8 +29,9 @@ export function SiteFooter() {
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-3">
             <FooterColumn title="Planning" links={planning} />
             <FooterColumn
-              title="The Four Books"
+              title="Books"
               links={[
+                { label: 'Heiridium Publishing', href: '/#books' },
                 { label: 'Series overview', href: '/books' },
                 ...books.map((b) => ({ label: `${b.numeral}. ${b.title}`, href: `/books/${b.slug}` })),
               ]}

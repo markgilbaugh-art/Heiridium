@@ -1,121 +1,122 @@
-import type { Metadata } from 'next'
-import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
-import { ArticleCard } from '@/components/academy/article-card'
-import { BookPath } from '@/components/home/book-path'
-import { Hero } from '@/components/home/hero'
-import { Industries } from '@/components/home/industries'
-import { Outcomes } from '@/components/home/outcomes'
-import { Process } from '@/components/home/process'
-import { StartHere } from '@/components/home/start-here'
-import { Container, CtaBand, SectionHeading } from '@/components/site/sections'
-import { getLiveArticles } from '@/lib/content/articles'
-import { books } from '@/lib/content/books'
+import Image from 'next/image'
+import { ButtonLink } from '@/components/site/button-link'
+import { Container } from '@/components/site/sections'
 import { pageMetadata } from '@/lib/site'
 
-export const revalidate = 3600
-
-export const metadata: Metadata = pageMetadata({
-  title: 'Business Consulting, Acquisitions & Generational Wealth | Heiridium',
-  description:
-    'Heiridium improves business profitability, prepares owners for liquidity events, explores direct acquisitions and helps families build generational wealth.',
+export const metadata = pageMetadata({
+  title: 'Virtual CHRO & CTO for Business Owners | Heiridium',
+  description: 'Find out where work gets stuck. Rebel Rob helps managers lead teams and Maverick Mark designs better workflows, automation and software.',
   path: '/',
+  image: '/images/advisory/workshop.webp',
 })
 
-const [b1, b2, b3, b4] = books
-const toPath = (b: (typeof books)[number]) => ({
-  numeral: b.numeral,
-  title: b.title,
-  slug: b.slug,
-  cover: b.cover,
-})
+const paths = [
+  { title: 'People', problem: 'My team needs clearer direction.', action: 'Explore HR', href: '#people' },
+  { title: 'Process', problem: 'Our systems slow us down.', action: 'Explore technology', href: '#process' },
+  { title: 'Both', problem: 'I need help finding the cause.', action: 'Start a joint assessment', href: '/contact?focus=both' },
+]
 
-const startPaths = [
+const executives = [
   {
-    id: 'profit',
-    situation: 'We are busy, but profit and cash flow do not show it',
-    book: toPath(b1),
-    service: { label: 'How we improve operations', href: '/how-we-help#operations' },
-    guide: { label: 'Why profit and cash flow tell different stories', href: '/academy/why-profit-and-cash-flow-tell-different-stories' },
-    why: 'Strong, verifiable profit is the foundation for every later option. Start with pricing, job costing, and a reliable monthly close.',
+    id: 'people', name: 'Rebel Rob', role: 'Virtual CHRO', image: 'rob-preview', first: 'Rob',
+    summary: 'Leadership, culture and accountability.',
+    detail: 'Bring Rob a recurring issue with attendance, missed handoffs or follow-through. He’ll help your managers set expectations, coach the team and check progress.',
   },
   {
-    id: 'protect',
-    situation: 'I have not reviewed my structure, risk, or estate plan in years',
-    book: toPath(b2),
-    service: { label: 'Tax planning before a sale', href: '/tax-planning-before-a-sale' },
-    guide: { label: 'Who owns your name, domain, and phone number?', href: '/academy/who-owns-your-company-name-domain-and-phone-number' },
-    why: 'Decisions about entity, asset ownership, and estate documents are easiest to make years before a transaction.',
-  },
-  {
-    id: 'sell',
-    situation: 'I may sell in the next one to five years',
-    book: toPath(b3),
-    service: { label: 'Exit planning', href: '/exit-planning' },
-    guide: { label: 'Can your company run without you?', href: '/academy/how-to-find-out-if-your-company-can-run-without-you' },
-    why: 'Buyers pay for earnings they can verify and a company that runs without its founder. Readiness takes time to build.',
-  },
-  {
-    id: 'family',
-    situation: 'I want to pass the company or its wealth to my family',
-    book: toPath(b4),
-    service: { label: 'Family succession planning', href: '/succession-planning' },
-    guide: { label: 'Sell the company or pass it to family?', href: '/academy/sell-the-company-or-pass-it-to-family' },
-    why: 'Separate ownership from leadership, prepare heirs, and decide how your wealth will serve your family over decades.',
+    id: 'process', name: 'Maverick Mark', role: 'Virtual CTO', image: 'mark-preview', first: 'Mark',
+    summary: 'AI, automation and custom software.',
+    detail: 'Show Mark one task that takes too long. He’ll map the workflow, remove unnecessary steps and help you decide what to automate, buy or build.',
   },
 ]
 
-export default function HomePage() {
-  const latest = getLiveArticles().slice(0, 3)
+const gold = 'bg-gold-soft text-ink hover:bg-[#ebcd88] font-semibold'
+const textLink = 'font-semibold text-base underline decoration-gold underline-offset-8 hover:decoration-2'
+const heading = 'flex items-center justify-center gap-6 text-center text-4xl md:text-6xl font-semibold leading-tight before:h-px before:flex-1 before:bg-gold/60 after:h-px after:flex-1 after:bg-gold/60'
+
+export default function Home() {
   return (
     <>
-      <Hero />
-      <Outcomes />
-      <section className="border-t border-border bg-secondary/60 py-20 md:py-28">
-        <Container>
-          <SectionHeading eyebrow="The Silver Wave" title="Ready to retire, but your business is not ready to sell?" intro="You have spent 30 or 40 years building a business, supporting employees and serving your community. You should not have to spend another three years getting ready to retire." />
-          <div className="mt-10 grid gap-10 md:grid-cols-2">
-            <div><h3 className="text-3xl font-semibold text-ink">Prepare for a stronger exit</h3><p className="mt-4 text-muted-foreground">We help clean up accounting, improve margins, develop leadership, automate workflows and prepare reliable financial records for buyers.</p></div>
-            <div><h3 className="text-3xl font-semibold text-ink">Explore a sale directly to Heiridium</h3><p className="mt-4 text-muted-foreground">For suitable businesses, we evaluate an acquisition based on current performance, with negotiated terms that may include seller financing. We take responsibility for improving operations after closing. Payments depend on agreed terms and the ability to meet obligations; seller financing carries risk.</p></div>
+      <section className="relative isolate overflow-hidden bg-ink text-ivory">
+        <div className="relative aspect-[2/1] md:absolute md:inset-y-0 md:right-0 md:w-[55%] md:aspect-auto">
+          <Image src="/images/advisory/workshop.webp" alt="" fill priority className="object-cover object-[50%_35%]" />
+          <div className="absolute inset-0 bg-linear-to-t from-ink via-transparent md:bg-linear-to-r md:via-ink/10" />
+        </div>
+        <Container className="relative pb-12 md:py-20 lg:py-24">
+          <div className="md:w-[53%]">
+            <p className="eyebrow text-gold-soft">Virtual CHRO &nbsp; / &nbsp; Virtual CTO</p>
+            <h1 className="mt-6 text-[clamp(2.6rem,5.15vw,4.5rem)] leading-[1.02] font-semibold tracking-tight">
+              You built a business.<br />Now build one that<br />works <em className="text-gold-soft">without you.</em>
+            </h1>
+            <p className="my-8 max-w-md text-lg leading-relaxed md:text-xl">We help owners lead stronger teams and simplify the systems they rely on.</p>
+            <div className="flex flex-wrap items-center gap-6">
+              <ButtonLink href="#assessment" className={gold}>Assess My Business</ButtonLink>
+              <a href="#team" className={textLink}>Meet the team →</a>
+            </div>
           </div>
-          <Link href="/exit-planning" className="mt-8 inline-flex items-center gap-2 font-medium text-ink hover:text-gold">Explore your retirement options <ArrowRight className="size-4" aria-hidden="true" /></Link>
         </Container>
       </section>
-      <section className="border-t border-border py-20 md:py-28">
+
+      <section id="assessment" className="scroll-mt-20 py-12 md:py-16">
         <Container>
-          <SectionHeading
-            eyebrow="Start here"
-            title="Find the right starting point"
-            intro="Pick the situation closest to yours. We will point you to the book, the planning guide, and a first article to read."
-            className="mb-12"
-          />
-          <StartHere paths={startPaths} />
-        </Container>
-      </section>
-      <BookPath />
-      <Industries />
-      <Process />
-      <section className="py-20 md:py-28">
-        <Container>
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <SectionHeading
-              eyebrow="Heiridium Academy"
-              title="Practical guides, published regularly"
-              intro="Plain-language articles on profit, protection, exit readiness, and succession for owners of established businesses."
-            />
-            <Link href="/academy" className="inline-flex shrink-0 items-center gap-2 font-medium text-ink hover:text-gold">
-              All guides
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
-          </div>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {latest.map((a) => (
-              <ArticleCard key={a.slug} article={a} />
+          <h2 className={heading}>What’s holding you back?</h2>
+          <div className="mt-8 grid divide-y divide-gold/40 md:grid-cols-3 md:divide-x md:divide-y-0">
+            {paths.map((path, i) => (
+              <a key={path.title} href={path.href} className="group py-5 md:px-8 md:first:pl-0 md:last:pr-0">
+                <span aria-hidden="true" className="font-serif text-3xl font-bold text-[#876321]">0{i + 1}</span>
+                <h3 className="text-4xl font-semibold lg:text-5xl">{path.title}</h3>
+                <p className="my-3">{path.problem}</p>
+                <span className="font-semibold group-hover:underline">{path.action} →</span>
+              </a>
             ))}
           </div>
         </Container>
       </section>
-      <CtaBand />
+
+      <section id="team" className="scroll-mt-20 bg-secondary py-12 md:py-16">
+        <Container>
+          <h2 className={heading}>Meet your virtual executives</h2>
+          <div className="mt-10 grid items-start gap-10 lg:grid-cols-2">
+            {executives.map((person) => (
+              <article id={person.id} key={person.id} className="grid scroll-mt-24 items-center gap-6 sm:grid-cols-[44%_1fr]">
+                <Image src={`/images/advisory/${person.image}.webp`} alt="" width={220} height={208}
+                  className="w-full max-w-xs justify-self-center" />
+                <div>
+                  <h3 className="text-4xl font-semibold xl:text-5xl">{person.name}</h3>
+                  <p className="eyebrow mt-2 text-[#79551b]">{person.role}</p>
+                  <p className="my-4">{person.summary}</p>
+                  <details>
+                    <summary className="cursor-pointer font-semibold hover:underline">Meet {person.first}</summary>
+                    <p className="my-4 text-base">{person.detail}</p>
+                  </details>
+                  <a className="mt-4 inline-block text-sm font-semibold underline underline-offset-4" href={`/contact?focus=${person.id}`}>Talk with {person.first} →</a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section id="books" className="scroll-mt-20 bg-[#091221] text-ivory">
+        <Container className="grid items-center gap-6 py-10 md:grid-cols-[2fr_3fr]">
+          <div>
+            <div className="flex items-center gap-3">
+              <svg aria-hidden="true" viewBox="0 0 44 50" className="w-11 text-gold-soft" fill="none" stroke="currentColor">
+                <path strokeWidth="3" d="M22 2 42 13.5v23L22 48 2 36.5v-23Z" />
+                <path strokeWidth="5" d="M15 15v20m14-20v20M15 25h14" />
+              </svg>
+              <span className="font-serif text-2xl tracking-[.16em]">HEIRIDIUM<span className="block text-center font-sans text-xs tracking-[.36em]">PUBLISHING</span></span>
+            </div>
+            <h2 className="my-7 text-5xl leading-none font-semibold lg:text-7xl">Ideas for owners who build.</h2>
+            <ButtonLink href="/contact?focus=books" className={gold}>Ask about pre-orders</ButtonLink>
+          </div>
+          <Image src="/images/advisory/books.webp" alt="The Maverick Imperative and Mission First Development by Mark Gilbaugh"
+            width={550} height={365} className="w-full [mask-image:linear-gradient(to_right,transparent,black_1%,black_99%,transparent)]" />
+        </Container>
+      </section>
+      <Container className="flex flex-wrap items-center justify-between gap-5 py-8">
+        <h2 className="text-4xl font-semibold md:text-5xl">People. Process. Performance.</h2>
+        <ButtonLink href="#assessment" variant="ink">Assess My Business →</ButtonLink>
+      </Container>
     </>
   )
 }

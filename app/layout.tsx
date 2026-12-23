@@ -45,7 +45,7 @@ const organizationLd = {
   url: 'https://heiridium.com',
   logo: 'https://heiridium.com/images/compass.png',
   description:
-    'Advisory firm helping business-owning families build profitable companies, prepare for ownership transitions, and establish generational wealth.',
+    'Executive advisory for business owners on leadership, technology and business planning.',
 }
 
 export default function RootLayout({
