@@ -10,6 +10,7 @@ export const revalidate = 3600
 const staticRoutes = [
   '/',
   '/rebel-rob',
+  '/maverick-mark',
   '/how-we-help',
   '/exit-planning',
   '/tax-planning-before-a-sale',

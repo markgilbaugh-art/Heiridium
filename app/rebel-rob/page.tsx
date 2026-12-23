@@ -95,7 +95,7 @@ export default function PeoplePage() {
             <p>If a crew misses its start time because the schedule changed in three different places, another reminder won’t fix it. Rob can clarify who owns the schedule while Maverick Mark helps the team work from one reliable source.</p>
             <div className="mt-6 flex flex-wrap gap-6 font-medium text-gold-soft underline underline-offset-4">
               <Link href="/contact?focus=both">Ask for a joint assessment →</Link>
-              <Link href="/#process">Meet Mark →</Link>
+              <Link href="/maverick-mark">Meet Mark →</Link>
             </div>
           </div>
         </Container>
