@@ -3,15 +3,17 @@
 import { useActionState } from 'react'
 import { CheckCircle2 } from 'lucide-react'
 import { submitBookUpdates, type FormState } from '@/app/actions'
+import { featuredBooks } from '@/lib/content/featured-books'
 import { books } from '@/lib/content/books'
 import { cn } from '@/lib/utils'
 import { Field, FormMessage, SpamGuard, SubmitButton, inputClass } from './fields'
 
 const initial: FormState = { status: 'idle' }
 
-export function BookUpdatesForm({ defaultBook, tone = 'dark' }: { defaultBook?: string; tone?: 'dark' | 'light' }) {
+export function BookUpdatesForm({ defaultBook, featured = false, tone = 'dark' }: { defaultBook?: string; featured?: boolean; tone?: 'dark' | 'light' }) {
   const [state, action] = useActionState(submitBookUpdates, initial)
   const e = state.fieldErrors ?? {}
+  const choices = featured ? featuredBooks : books
   const light = tone === 'light'
 
   if (state.status === 'success') {
@@ -46,7 +48,7 @@ export function BookUpdatesForm({ defaultBook, tone = 'dark' }: { defaultBook?: 
       <fieldset aria-describedby={e.books ? 'bu-books-error' : undefined}>
         <legend className={cn('text-sm font-medium', light ? 'text-ivory' : 'text-ink')}>Notify me about</legend>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
-          {books.map((b) => (
+          {choices.map((b) => (
             <label key={b.slug} className={cn('flex items-center gap-3 text-sm', light ? 'text-ivory/85' : 'text-ink')}>
               <input
                 type="checkbox"
@@ -55,7 +57,7 @@ export function BookUpdatesForm({ defaultBook, tone = 'dark' }: { defaultBook?: 
                 defaultChecked={defaultBook ? defaultBook === b.slug : true}
                 className="size-4 accent-[var(--gold)]"
               />
-              {`Book ${b.numeral}: ${b.title}`}
+              {'numeral' in b ? `Book ${b.numeral}: ${b.title}` : b.title}
             </label>
           ))}
         </div>
@@ -66,7 +68,7 @@ export function BookUpdatesForm({ defaultBook, tone = 'dark' }: { defaultBook?: 
         )}
       </fieldset>
       <FormMessage status={state.status} message={state.message} />
-      <SubmitButton className="self-start">Get Book Updates</SubmitButton>
+      <SubmitButton className="self-start">{featured ? 'Get pre-order updates' : 'Get Book Updates'}</SubmitButton>
     </form>
   )
 }

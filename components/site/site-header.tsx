@@ -13,7 +13,7 @@ const advisoryNav = [
   { label: 'People', href: '/rebel-rob' },
   { label: 'Process', href: '/maverick-mark' },
   { label: 'Solutions', href: '/solutions' },
-  { label: 'Books', href: '/#books' },
+  { label: 'Books', href: '/publishing' },
   { label: 'About', href: '/#team' },
 ]
 

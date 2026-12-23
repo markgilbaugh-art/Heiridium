@@ -21,6 +21,7 @@ const staticRoutes = [
   '/industries/hvac',
   '/industries/plumbing',
   ...allIndustries.map((i) => `/academy/industries/${i.slug}`),
+  '/publishing',
   '/books',
   '/academy',
   '/about',

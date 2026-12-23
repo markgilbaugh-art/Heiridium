@@ -1,3 +1,4 @@
+import { PublishingLogo } from '@/components/books/publishing-logo'
 import Image from 'next/image'
 import { ButtonLink } from '@/components/site/button-link'
 import { Container } from '@/components/site/sections'
@@ -94,15 +95,9 @@ export default function Home() {
       <section id="books" className="scroll-mt-20 bg-[#091221] text-ivory">
         <Container className="grid items-center gap-6 py-10 md:grid-cols-[2fr_3fr]">
           <div>
-            <div className="flex items-center gap-3">
-              <svg aria-hidden="true" viewBox="0 0 44 50" className="w-11 text-gold-soft" fill="none" stroke="currentColor">
-                <path strokeWidth="3" d="M22 2 42 13.5v23L22 48 2 36.5v-23Z" />
-                <path strokeWidth="5" d="M15 15v20m14-20v20M15 25h14" />
-              </svg>
-              <span className="font-serif text-2xl tracking-[.16em]">HEIRIDIUM<span className="block text-center font-sans text-xs tracking-[.36em]">PUBLISHING</span></span>
-            </div>
+            <PublishingLogo />
             <h2 className="my-7 text-5xl leading-none font-semibold lg:text-7xl">Ideas for owners who build.</h2>
-            <ButtonLink href="/contact?focus=books" className={gold}>Ask about pre-orders</ButtonLink>
+            <ButtonLink href="/publishing" className={gold}>Explore the books</ButtonLink>
           </div>
           <Image src="/images/advisory/books.webp" alt="The Maverick Imperative and Mission First Development by Mark Gilbaugh"
             width={550} height={365} className="w-full [mask-image:linear-gradient(to_right,transparent,black_1%,black_99%,transparent)]" />

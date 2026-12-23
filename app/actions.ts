@@ -1,5 +1,6 @@
 "use server";
 
+import { featuredBooks } from "@/lib/content/featured-books";
 import { books } from "@/lib/content/books";
 
 export type FormState = {
@@ -164,7 +165,8 @@ export async function submitBookUpdates(
 
   const name = str(formData, "name", 120);
   const email = str(formData, "email", 200);
-  const validSlugs = new Set(books.map((b) => b.slug));
+  const catalog = [...books, ...featuredBooks];
+  const validSlugs = new Set(catalog.map((b) => b.slug));
   const selected = formData
     .getAll("books")
     .filter((v): v is string => typeof v === "string" && validSlugs.has(v));
@@ -181,11 +183,12 @@ export async function submitBookUpdates(
     };
   }
 
-  const titles = books
+  const titles = catalog
     .filter((b) => selected.includes(b.slug))
     .map((b) => b.title);
+  const preorder = featuredBooks.some((book) => selected.includes(book.slug));
   try {
-    await deliver("Book update signup", [
+    await deliver(preorder ? "Book pre-order interest" : "Book update signup", [
       ["Name", name],
       ["Email", email],
       ["Books", titles.join(", ")],
@@ -203,6 +206,8 @@ export async function submitBookUpdates(
 
   return {
     status: "success",
-    message: `You are on the list. We will email you when ${titles.length === 1 ? titles[0] : "these books"} ${titles.length === 1 ? "is" : "are"} released.`,
+    message: preorder
+      ? "Thanks for your interest. We’ll email you when pre-orders open. No order has been placed."
+      : `You are on the list. We will email you when ${titles.length === 1 ? titles[0] : "these books"} ${titles.length === 1 ? "is" : "are"} released.`,
   };
 }

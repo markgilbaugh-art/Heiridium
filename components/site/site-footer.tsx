@@ -32,7 +32,7 @@ export function SiteFooter() {
             <FooterColumn
               title="Books"
               links={[
-                { label: 'Heiridium Publishing', href: '/#books' },
+                { label: 'Heiridium Publishing', href: '/publishing' },
                 { label: 'Series overview', href: '/books' },
                 ...books.map((b) => ({ label: `${b.numeral}. ${b.title}`, href: `/books/${b.slug}` })),
               ]}

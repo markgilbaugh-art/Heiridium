@@ -108,7 +108,7 @@ export default function ProcessPage() {
           <h2 className="mt-2 text-4xl font-semibold">Mission First Development</h2>
           <p className="mt-2">How AI Is Putting Business Owners in Command of Software Development</p>
         </div>
-        <ButtonLink href="/contact?focus=books" variant="ink">Ask about pre-orders →</ButtonLink>
+        <ButtonLink href="/publishing?book=mission-first-development#updates" variant="ink">Get pre-order updates →</ButtonLink>
       </Container>
     </>
   )
