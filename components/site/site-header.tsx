@@ -12,14 +12,14 @@ import { buttonClasses } from './button-link'
 const advisoryNav = [
   { label: 'People', href: '/rebel-rob' },
   { label: 'Process', href: '/maverick-mark' },
-  { label: 'Solutions', href: '/#assessment' },
+  { label: 'Solutions', href: '/solutions' },
   { label: 'Books', href: '/#books' },
   { label: 'About', href: '/#team' },
 ]
 
 export function SiteHeader() {
   const pathname = usePathname()
-  const advisory = pathname === '/' || pathname === '/rebel-rob' || pathname === '/maverick-mark'
+  const advisory = pathname === '/' || advisoryNav.some((item) => item.href === pathname)
   const navigation: readonly (typeof mainNav[number] | { label: string; href: string })[] = advisory ? advisoryNav : mainNav
   const cta = advisory ? { label: 'Assess My Business', href: '/#assessment' } : CONSULT_CTA
   const [open, setOpen] = useState(false)

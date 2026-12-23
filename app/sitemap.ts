@@ -11,6 +11,7 @@ const staticRoutes = [
   '/',
   '/rebel-rob',
   '/maverick-mark',
+  '/solutions',
   '/how-we-help',
   '/exit-planning',
   '/tax-planning-before-a-sale',

@@ -1,3 +1,4 @@
+import { engagements } from "@/lib/content/engagements";
 import { getArticle } from "@/lib/content/articles";
 import type { Metadata } from "next";
 import { Lock } from "lucide-react";
@@ -31,6 +32,9 @@ export default async function ContactPage({
     ["both", "I’d like help assessing both our team and our processes."],
     ["books", "Please send me pre-order information for The Maverick Imperative and Mission First Development."],
   ]);
+  for (const { slug, title } of engagements) {
+    topics.set(slug, `I’d like to discuss the ${title} engagement with Heiridium.`);
+  }
   const message = topics.get(query.focus ?? "") ?? "";
   const article =
     typeof query.article === "string" &&

@@ -4,6 +4,7 @@ import { topics } from '@/lib/content/topics'
 import { Logo } from './logo'
 
 const planning = [
+  { label: 'People and process solutions', href: '/solutions' },
   { label: 'How We Help', href: '/how-we-help' },
   { label: 'Exit planning', href: '/exit-planning' },
   { label: 'Tax planning before a sale', href: '/tax-planning-before-a-sale' },
