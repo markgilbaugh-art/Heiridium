@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
 })
 
 const paths = [
-  { title: 'People', problem: 'My team needs clearer direction.', action: 'Explore HR', href: '#people' },
+  { title: 'People', problem: 'My team needs clearer direction.', action: 'Explore HR', href: '/rebel-rob' },
   { title: 'Process', problem: 'Our systems slow us down.', action: 'Explore technology', href: '#process' },
   { title: 'Both', problem: 'I need help finding the cause.', action: 'Start a joint assessment', href: '/contact?focus=both' },
 ]
@@ -20,7 +20,6 @@ const executives = [
   {
     id: 'people', name: 'Rebel Rob', role: 'Virtual CHRO', image: 'rob-preview', first: 'Rob',
     summary: 'Leadership, culture and accountability.',
-    detail: 'Bring Rob a recurring issue with attendance, missed handoffs or follow-through. He’ll help your managers set expectations, coach the team and check progress.',
   },
   {
     id: 'process', name: 'Maverick Mark', role: 'Virtual CTO', image: 'mark-preview', first: 'Mark',
@@ -84,10 +83,14 @@ export default function Home() {
                   <h3 className="text-4xl font-semibold xl:text-5xl">{person.name}</h3>
                   <p className="eyebrow mt-2 text-[#79551b]">{person.role}</p>
                   <p className="my-4">{person.summary}</p>
-                  <details>
-                    <summary className="cursor-pointer font-semibold hover:underline">Meet {person.first}</summary>
-                    <p className="my-4 text-base">{person.detail}</p>
-                  </details>
+                  {person.id === 'people' ? (
+                    <a href="/rebel-rob" className="block font-semibold hover:underline">Meet Rob →</a>
+                  ) : (
+                    <details>
+                      <summary className="cursor-pointer font-semibold hover:underline">Meet {person.first}</summary>
+                      <p className="my-4 text-base">{person.detail}</p>
+                    </details>
+                  )}
                   <a className="mt-4 inline-block text-sm font-semibold underline underline-offset-4" href={`/contact?focus=${person.id}`}>Talk with {person.first} →</a>
                 </div>
               </article>

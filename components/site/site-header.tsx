@@ -10,23 +10,23 @@ import { Logo } from './logo'
 import { buttonClasses } from './button-link'
 
 const advisoryNav = [
-  { label: 'People', href: '#people' },
-  { label: 'Process', href: '#process' },
-  { label: 'Solutions', href: '#assessment' },
-  { label: 'Books', href: '#books' },
-  { label: 'About', href: '#team' },
+  { label: 'People', href: '/rebel-rob' },
+  { label: 'Process', href: '/#process' },
+  { label: 'Solutions', href: '/#assessment' },
+  { label: 'Books', href: '/#books' },
+  { label: 'About', href: '/#team' },
 ]
 
 export function SiteHeader() {
   const pathname = usePathname()
-  const home = pathname === '/'
-  const navigation: readonly (typeof mainNav[number] | { label: string; href: string })[] = home ? advisoryNav : mainNav
-  const cta = home ? { label: 'Assess My Business', href: '#assessment' } : CONSULT_CTA
+  const advisory = pathname === '/' || pathname === '/rebel-rob'
+  const navigation: readonly (typeof mainNav[number] | { label: string; href: string })[] = advisory ? advisoryNav : mainNav
+  const cta = advisory ? { label: 'Assess My Business', href: '/#assessment' } : CONSULT_CTA
   const [open, setOpen] = useState(false)
 
 
   const isActive = (href: string) =>
-    href.startsWith('#') ? false : href === '/' ? pathname === '/' : pathname.startsWith(href.split('/').slice(0, 2).join('/'))
+    href.startsWith('/#') ? false : href === '/' ? pathname === '/' : pathname.startsWith(href.split('/').slice(0, 2).join('/'))
 
   return (
     <header className="sticky top-0 z-40 border-b border-ivory/10 bg-ink/95 text-ivory backdrop-blur">
