@@ -1,3 +1,4 @@
+import { featuredBooks } from '@/lib/content/featured-books'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ButtonLink } from '@/components/site/button-link'
@@ -30,6 +31,7 @@ const challenges = [
 ]
 
 export default function PeoplePage() {
+  const book = featuredBooks.find((item) => item.slug === 'rebel-rob-hr')!
   return (
     <>
       <section className="bg-ink text-ivory">
@@ -100,13 +102,16 @@ export default function PeoplePage() {
           </div>
         </Container>
       </section>
-      <Container className="flex flex-wrap items-center justify-between gap-6 py-10">
+      <Container className="flex flex-col items-center gap-8 py-12 sm:flex-row lg:gap-14">
+        <Image src={book.cover} alt={`${book.title} by ${book.author}`} width={200} height={300}
+          className="w-44 mix-blend-multiply lg:w-56" />
         <div>
-          <p className="eyebrow text-[#79551b]">Heiridium Publishing · In progress</p>
-          <h2 className="mt-2 text-4xl font-semibold">Rebel Rob’s forthcoming HR book</h2>
-          <p className="mt-2 max-w-xl">How can managers help millennial employees show up on time and ready to work?</p>
+          <p className="eyebrow text-[#79551b]">Heiridium Publishing · Forthcoming</p>
+          <h2 className="mt-3 text-5xl font-semibold">{book.title}</h2>
+          <p className="mt-2 font-semibold">By {book.author}</p>
+          <p className="my-5 max-w-xl font-serif text-2xl leading-tight italic">{book.subtitle}</p>
+          <ButtonLink href={`/publishing?book=${book.slug}#updates`} variant="ink">Get pre-order updates →</ButtonLink>
         </div>
-        <ButtonLink href="/publishing?book=rebel-rob-hr#updates" variant="ink">Get pre-order updates →</ButtonLink>
       </Container>
     </>
   )

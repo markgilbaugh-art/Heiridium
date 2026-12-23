@@ -1,3 +1,4 @@
+import { FeaturedShelf } from '@/components/books/featured-shelf'
 import { PublishingLogo } from '@/components/books/publishing-logo'
 import Image from 'next/image'
 import { ButtonLink } from '@/components/site/button-link'
@@ -99,8 +100,7 @@ export default function Home() {
             <h2 className="my-7 text-5xl leading-none font-semibold lg:text-7xl">Ideas for owners who build.</h2>
             <ButtonLink href="/publishing" className={gold}>Explore all three books</ButtonLink>
           </div>
-          <Image src="/images/advisory/books.webp" alt="The Maverick Imperative and Mission First Development by Mark Gilbaugh"
-            width={550} height={365} className="w-full [mask-image:linear-gradient(to_right,transparent,black_1%,black_99%,transparent)]" />
+          <FeaturedShelf />
         </Container>
       </section>
       <Container className="flex flex-wrap items-center justify-between gap-5 py-8">

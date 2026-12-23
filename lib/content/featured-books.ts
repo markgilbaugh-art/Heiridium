@@ -1,5 +1,6 @@
 export const featuredBooks = [
   {
+    cover: '/images/advisory/the-maverick-imperative.webp',
     slug: 'the-maverick-imperative',
     title: 'The Maverick Imperative',
     author: 'Mark Gilbaugh',
@@ -8,6 +9,7 @@ export const featuredBooks = [
     description: 'What do you do when you see trouble coming before your team does? Mark draws on his experience as a Black Hawk medevac instructor pilot and business owner to explore how to make a hard call and bring people with you.',
   },
   {
+    cover: '/images/advisory/mission-first-development.webp',
     slug: 'mission-first-development',
     title: 'Mission First Development',
     author: 'Mark Gilbaugh',
@@ -17,9 +19,11 @@ export const featuredBooks = [
   },
   {
     slug: 'rebel-rob-hr',
-    title: 'Rebel Rob’s forthcoming HR book',
-    author: 'Robert “Rebel Rob”',
-    theme: 'People · In progress',
-    description: 'What does “on time” mean when the shift starts at eight? Robert is writing about how managers can talk with millennial employees about punctuality, agree on what it means to be ready for work and follow up when someone is late.',
+    cover: '/images/advisory/teach-them-to-steal.webp',
+    title: 'Teach Them to Steal',
+    author: 'Robert Bice',
+    theme: 'People',
+    subtitle: 'How to Set the Standard, Build Trust, and Turn the Next Generation into Leaders',
+    description: 'How do you teach a standard that everyone assumes is obvious? Robert Bice shows managers how to talk openly about punctuality, recognize theft and give new employees the confidence to speak up and lead.',
   },
 ]

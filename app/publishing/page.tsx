@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { FeaturedShelf } from '@/components/books/featured-shelf'
 import Link from 'next/link'
 import { PublishingLogo } from '@/components/books/publishing-logo'
 import { BookUpdatesForm } from '@/components/forms/book-updates-form'
@@ -8,8 +8,8 @@ import { featuredBooks } from '@/lib/content/featured-books'
 import { pageMetadata } from '@/lib/site'
 
 export const metadata = pageMetadata({
-  title: 'Heiridium Publishing | Books by Mark Gilbaugh and Rebel Rob',
-  description: 'Explore three forthcoming books on leadership, technology and employee attendance. Sign up to hear when pre-orders open.',
+  title: 'Heiridium Publishing | Books by Mark Gilbaugh and Robert Bice',
+  description: 'Explore three forthcoming books on leadership, technology and developing new leaders. Sign up to hear when pre-orders open.',
   path: '/publishing',
   image: '/images/advisory/books.webp',
 })
@@ -30,11 +30,10 @@ export default async function PublishingPage({
             <h1 className="mt-8 text-5xl leading-none font-semibold lg:text-7xl">
               Lead your people.<br /><em className="text-gold-soft">Build your systems.</em>
             </h1>
-            <p className="my-7 max-w-md text-lg">Three forthcoming books from Mark Gilbaugh and Rebel Rob on leading a team, building software and getting everyone ready for the start of a shift.</p>
+            <p className="my-7 max-w-md text-lg">Three forthcoming books from Mark Gilbaugh and Robert Bice on leading a team, building software and teaching the next generation to lead.</p>
             <ButtonLink href="#updates" className="bg-gold-soft font-semibold hover:bg-[#edcf90]">Get pre-order updates</ButtonLink>
           </div>
-          <Image src="/images/advisory/books.webp" width={550} height={365} priority className="w-full"
-            alt="The Maverick Imperative and Mission First Development by Mark Gilbaugh" />
+          <FeaturedShelf priority />
         </Container>
       </section>
 
@@ -65,7 +64,7 @@ export default async function PublishingPage({
 
       <Container className="flex flex-wrap items-center justify-between gap-6 py-12">
         <Link href="/maverick-mark" className="font-semibold hover:underline">Meet Mark Gilbaugh →</Link>
-        <Link href="/rebel-rob" className="font-semibold hover:underline">Meet Rebel Rob →</Link>
+        <Link href="/rebel-rob" className="font-semibold hover:underline">Meet Robert Bice →</Link>
         <Link href="/books" className="font-semibold hover:underline">Explore the original four-book series →</Link>
       </Container>
     </>
