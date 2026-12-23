@@ -8,8 +8,8 @@ import { featuredBooks } from '@/lib/content/featured-books'
 import { pageMetadata } from '@/lib/site'
 
 export const metadata = pageMetadata({
-  title: 'Heiridium Publishing | Books by Mark Gilbaugh',
-  description: 'Explore The Maverick Imperative and Mission First Development by Mark Gilbaugh. Sign up to hear when pre-orders open.',
+  title: 'Heiridium Publishing | Books by Mark Gilbaugh and Rebel Rob',
+  description: 'Explore three forthcoming books on leadership, technology and employee attendance. Sign up to hear when pre-orders open.',
   path: '/publishing',
   image: '/images/advisory/books.webp',
 })
@@ -30,7 +30,7 @@ export default async function PublishingPage({
             <h1 className="mt-8 text-5xl leading-none font-semibold lg:text-7xl">
               Lead your people.<br /><em className="text-gold-soft">Build your systems.</em>
             </h1>
-            <p className="my-7 max-w-md text-lg">Two forthcoming books by Mark Gilbaugh for owners who want to lead their teams and shape the technology they use.</p>
+            <p className="my-7 max-w-md text-lg">Three forthcoming books from Mark Gilbaugh and Rebel Rob on leading a team, building software and getting everyone ready for the start of a shift.</p>
             <ButtonLink href="#updates" className="bg-gold-soft font-semibold hover:bg-[#edcf90]">Get pre-order updates</ButtonLink>
           </div>
           <Image src="/images/advisory/books.webp" width={550} height={365} priority className="w-full"
@@ -38,12 +38,13 @@ export default async function PublishingPage({
         </Container>
       </section>
 
-      <Container className="grid gap-12 py-14 md:grid-cols-2 md:py-20">
+      <Container className="grid gap-10 py-14 lg:grid-cols-3 md:py-20">
         {featuredBooks.map((item) => (
           <article key={item.slug} className="flex flex-col items-start border-t border-gold pt-6">
             <p className="eyebrow text-[#79551b]">{item.theme}</p>
-            <h2 className="my-4 text-4xl font-semibold lg:text-5xl">{item.title}</h2>
-            <p className="font-serif text-2xl leading-tight italic">{item.subtitle}</p>
+            <h2 className="my-4 text-4xl font-semibold">{item.title}</h2>
+            <p className="font-semibold">By {item.author}</p>
+            {item.subtitle && <p className="mt-3 font-serif text-2xl leading-tight italic">{item.subtitle}</p>}
             <p className="my-6">{item.description}</p>
             <Link href={`/publishing?book=${item.slug}#updates`} className="mt-auto font-semibold underline decoration-gold underline-offset-8">
               Notify me about this book<span className="sr-only">, {item.title}</span> →
@@ -56,14 +57,15 @@ export default async function PublishingPage({
         <Container className="grid gap-10 lg:grid-cols-[2fr_3fr]">
           <div>
             <h2 className="text-4xl font-semibold md:text-5xl">Hear when pre-orders open.</h2>
-            <p className="mt-4">Choose one or both titles. Signing up requests an email notification only. It won’t place an order.</p>
+            <p className="mt-4">Select any of the three books. Signing up requests an email notification only. It won’t place an order.</p>
           </div>
-          <BookUpdatesForm key={selected?.slug ?? 'both'} featured defaultBook={selected?.slug} />
+          <BookUpdatesForm key={selected?.slug ?? 'all'} featured defaultBook={selected?.slug} />
         </Container>
       </section>
 
       <Container className="flex flex-wrap items-center justify-between gap-6 py-12">
         <Link href="/maverick-mark" className="font-semibold hover:underline">Meet Mark Gilbaugh →</Link>
+        <Link href="/rebel-rob" className="font-semibold hover:underline">Meet Rebel Rob →</Link>
         <Link href="/books" className="font-semibold hover:underline">Explore the original four-book series →</Link>
       </Container>
     </>

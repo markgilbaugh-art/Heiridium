@@ -100,6 +100,14 @@ export default function PeoplePage() {
           </div>
         </Container>
       </section>
+      <Container className="flex flex-wrap items-center justify-between gap-6 py-10">
+        <div>
+          <p className="eyebrow text-[#79551b]">Heiridium Publishing · In progress</p>
+          <h2 className="mt-2 text-4xl font-semibold">Rebel Rob’s forthcoming HR book</h2>
+          <p className="mt-2 max-w-xl">How can managers help millennial employees show up on time and ready to work?</p>
+        </div>
+        <ButtonLink href="/publishing?book=rebel-rob-hr#updates" variant="ink">Get pre-order updates →</ButtonLink>
+      </Container>
     </>
   )
 }
