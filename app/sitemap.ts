@@ -24,6 +24,7 @@ const staticRoutes = [
   ...allIndustries.map((i) => `/academy/industries/${i.slug}`),
   '/publishing',
   '/mission-first-development',
+  '/the-maverick-imperative',
   '/books',
   '/academy',
   '/about',
