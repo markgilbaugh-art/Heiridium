@@ -15,7 +15,7 @@ export const metadata = pageMetadata({
 const paths = [
   { title: 'People', problem: 'My team needs clearer direction.', action: 'Explore HR', href: '/rebel-rob' },
   { title: 'Process', problem: 'Our systems slow us down.', action: 'Explore technology', href: '/maverick-mark' },
-  { title: 'Both', problem: 'I need help finding the cause.', action: 'Start a joint assessment', href: '/contact?focus=both' },
+  { title: 'Both', problem: 'I need help finding the cause.', action: 'Take the assessment', href: '/assessment' },
 ]
 
 const executives = [
@@ -49,7 +49,7 @@ export default function Home() {
             </h1>
             <p className="my-8 max-w-md text-lg leading-relaxed md:text-xl">We help owners lead stronger teams and simplify the systems they rely on.</p>
             <div className="flex flex-wrap items-center gap-6">
-              <ButtonLink href="#assessment" className={gold}>Assess My Business</ButtonLink>
+              <ButtonLink href="/assessment" className={gold}>Assess My Business</ButtonLink>
               <a href="#team" className={textLink}>Meet the team →</a>
             </div>
           </div>
@@ -105,7 +105,7 @@ export default function Home() {
       </section>
       <Container className="flex flex-wrap items-center justify-between gap-5 py-8">
         <h2 className="text-4xl font-semibold md:text-5xl">People. Process. Performance.</h2>
-        <ButtonLink href="#assessment" variant="ink">Assess My Business →</ButtonLink>
+        <ButtonLink href="/assessment" variant="ink">Assess My Business →</ButtonLink>
       </Container>
     </>
   )

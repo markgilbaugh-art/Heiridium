@@ -20,9 +20,9 @@ const advisoryNav = [
 
 export function SiteHeader() {
   const pathname = usePathname()
-  const advisory = pathname === '/' || pathname.startsWith('/academy/') || advisoryNav.some((item) => item.href === pathname)
+  const advisory = pathname === '/' || pathname === '/contact' || pathname === '/assessment' || pathname.startsWith('/academy/') || advisoryNav.some((item) => item.href === pathname)
   const navigation: readonly (typeof mainNav[number] | { label: string; href: string })[] = advisory ? advisoryNav : mainNav
-  const cta = advisory ? { label: 'Assess My Business', href: '/#assessment' } : CONSULT_CTA
+  const cta = advisory ? { label: 'Assess My Business', href: '/assessment' } : CONSULT_CTA
   const [open, setOpen] = useState(false)
 
 
