@@ -9,6 +9,12 @@ export const revalidate = 3600
 
 const staticRoutes = [
   '/',
+  '/rebel-rob',
+  '/maverick-mark',
+  '/tiffany-gilbaugh',
+  '/solutions',
+  '/case-studies',
+  '/assessment',
   '/how-we-help',
   '/exit-planning',
   '/tax-planning-before-a-sale',
@@ -18,6 +24,10 @@ const staticRoutes = [
   '/industries/hvac',
   '/industries/plumbing',
   ...allIndustries.map((i) => `/academy/industries/${i.slug}`),
+  '/publishing',
+  '/mission-first-development',
+  '/the-maverick-imperative',
+  '/teach-them-to-steal',
   '/books',
   '/academy',
   '/about',

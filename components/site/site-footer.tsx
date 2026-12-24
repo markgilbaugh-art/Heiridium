@@ -4,6 +4,7 @@ import { topics } from '@/lib/content/topics'
 import { Logo } from './logo'
 
 const planning = [
+  { label: 'People and process solutions', href: '/solutions' },
   { label: 'How We Help', href: '/how-we-help' },
   { label: 'Exit planning', href: '/exit-planning' },
   { label: 'Tax planning before a sale', href: '/tax-planning-before-a-sale' },
@@ -19,8 +20,7 @@ export function SiteFooter() {
           <div className="max-w-sm">
             <Logo />
             <p className="mt-6 text-sm leading-relaxed">
-              Advisory for business-owning families: stronger profit, ready-to-transfer companies, and wealth built to
-              last for generations.
+              Executive guidance for business owners on people, technology and long-term planning.
             </p>
             <Link href="/contact" className="mt-6 inline-block text-sm text-gold-soft underline-offset-4 hover:underline">
               Schedule a Private Conversation
@@ -30,8 +30,9 @@ export function SiteFooter() {
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-3">
             <FooterColumn title="Planning" links={planning} />
             <FooterColumn
-              title="The Four Books"
+              title="Books"
               links={[
+                { label: 'Heiridium Publishing', href: '/publishing' },
                 { label: 'Series overview', href: '/books' },
                 ...books.map((b) => ({ label: `${b.numeral}. ${b.title}`, href: `/books/${b.slug}` })),
               ]}
@@ -41,6 +42,7 @@ export function SiteFooter() {
               links={[
                 { label: 'All guides', href: '/academy' },
                 ...topics.map((t) => ({ label: t.name, href: `/academy/topics/${t.slug}` })),
+                { label: 'Case studies', href: '/case-studies' },
                 { label: 'About Heiridium', href: '/about' },
               ]}
             />

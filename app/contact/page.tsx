@@ -1,3 +1,4 @@
+import { engagements } from "@/lib/content/engagements";
 import { getArticle } from "@/lib/content/articles";
 import type { Metadata } from "next";
 import { Lock } from "lucide-react";
@@ -8,7 +9,7 @@ import { pageMetadata } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Schedule a Private Conversation | Heiridium",
   description:
-    "Request a confidential conversation about your company, its value, and your options for a sale or family succession.",
+    "Request a confidential conversation about your people, technology, client experience or business plans.",
   path: "/contact",
 });
 
@@ -22,9 +23,20 @@ const expectations = [
 export default async function ContactPage({
   searchParams,
 }: {
-  searchParams: Promise<{ article?: string }>;
+  searchParams: Promise<{ article?: string; focus?: string }>;
 }) {
   const query = await searchParams;
+  const topics = new Map([
+    ["people", "I’d like to discuss team leadership and accountability with Rob."],
+    ["process", "I’d like to discuss business processes and technology with Mark."],
+    ["experience", "I’d like to review our client experience with Tiffany Gilbaugh."],
+    ["both", "I’d like help assessing both our team and our processes."],
+    ["books", "Please send me pre-order information for all three forthcoming books by Mark Gilbaugh and Rebel Rob."],
+  ]);
+  for (const { slug, title } of engagements) {
+    topics.set(slug, `I’d like to discuss the ${title} engagement with Heiridium.`);
+  }
+  const message = topics.get(query.focus ?? "") ?? "";
   const article =
     typeof query.article === "string" &&
     query.article.length <= 120 &&
@@ -65,7 +77,7 @@ export default async function ContactPage({
               </p>
             </div>
           </div>
-          <ConsultationForm article={article} />
+          <ConsultationForm key={message} article={article} initialMessage={message} />
         </Container>
       </section>
     </>

@@ -2,35 +2,77 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { ArticleCard } from '@/components/academy/article-card'
-import { Container, CtaBand, PageHero, SectionHeading } from '@/components/site/sections'
+import { Container, SectionHeading } from '@/components/site/sections'
 import { getArticlesForIndustry, getArticlesForTopic, getLiveArticles } from '@/lib/content/articles'
 import { industryCategories, industrySpecialties } from '@/lib/content/industries'
 import { accentClasses } from '@/lib/content/books'
 import { topics } from '@/lib/content/topics'
 import { pageMetadata } from '@/lib/site'
+import { GuideLibrary } from '@/components/academy/guide-library'
+import { FieldLessons } from '@/components/academy/field-lessons'
+import { FeaturedShelf } from '@/components/books/featured-shelf'
+import { ButtonLink } from '@/components/site/button-link'
 import { cn } from '@/lib/utils'
 
 export const revalidate = 3600
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Heiridium Academy: Guides for Established Business Owners',
+  title: 'Heiridium Academy | People and Process Guides',
   description:
-    'Practical guides on profit, tax and asset protection, exit readiness, and succession for owners of retail, construction and trades, e-commerce, professional services, and technology businesses. New articles regularly.',
+    'Try team exercises from Rebel Rob and Maverick Mark and search business guides by topic or industry.',
   path: '/academy',
+  image: '/images/advisory/workshop.webp',
 })
 
 export default function AcademyPage() {
   const latest = getLiveArticles()
   return (
     <>
-      <PageHero
-        eyebrow="Heiridium Academy"
-        title="Plain-language guides for business owners"
-        intro="New articles regularly on running a more profitable company, protecting it, preparing for a sale, and planning for your family."
-        crumbs={[{ label: 'Academy', href: '/academy' }]}
-      />
+      <section className="bg-ink text-ivory">
+        <Container className="grid items-center gap-10 py-14 md:py-20 lg:grid-cols-[3fr_2fr]">
+          <div>
+            <p className="eyebrow text-gold-soft">Heiridium Academy</p>
+            <h1 className="mt-5 text-5xl leading-none font-semibold md:text-7xl">
+              Bring one problem. <em className="text-gold-soft">Leave with a plan.</em>
+            </h1>
+            <p className="my-7 max-w-xl text-lg">Work through a real decision with your team. Start with a short exercise from Rebel Rob and Maverick Mark or find a guide for your industry.</p>
+            <div className="flex flex-wrap items-center gap-6">
+              <ButtonLink href="#lessons" className="bg-gold-soft font-semibold hover:bg-[#edcf90]">Try an exercise</ButtonLink>
+              <a href="#guides" className="underline decoration-gold-soft underline-offset-8">Search guides ↓</a>
+            </div>
+          </div>
+          <aside className="border-l border-gold/50 pl-6 md:pl-10">
+            <p className="eyebrow text-gold-soft">Browse the Academy</p>
+            <nav aria-label="Academy sections" className="mt-4 divide-y divide-ivory/20 font-serif text-3xl">
+              {[
+                ['Field exercises', '#lessons'],
+                ['Latest guides', '#guides'],
+                ['Business topics', '#topics'],
+                ['Industries', '#industries'],
+              ].map(([label, href]) => (
+                <a key={href} href={href} className="flex items-center justify-between py-3 hover:text-gold-soft">
+                  {label}<ArrowRight aria-hidden="true" className="size-5 text-gold-soft" />
+                </a>
+              ))}
+            </nav>
+          </aside>
+        </Container>
+      </section>
 
-      <section className="py-20 md:py-24">
+      <FieldLessons />
+
+      <section id="guides" className="scroll-mt-20 bg-secondary py-14 md:py-20">
+        <Container>
+          <SectionHeading eyebrow="Guide library" title="Find a guide for your business" />
+          <GuideLibrary guides={latest.map((article) => ({
+            slug: article.slug,
+            searchText: [article.title, article.summary, topics.find((topic) => topic.slug === article.topic)?.name].join(' ').toLowerCase(),
+            card: <ArticleCard article={article} />,
+          }))} />
+        </Container>
+      </section>
+
+      <section id="topics" className="scroll-mt-20 py-14 md:py-20">
         <Container>
           <SectionHeading eyebrow="Topic hubs" title="Browse by stage" />
           <div className="mt-12 grid gap-6 md:grid-cols-2">
@@ -55,7 +97,7 @@ export default function AcademyPage() {
         </Container>
       </section>
 
-      <section className="border-t border-border py-20 md:py-24">
+      <section id="industries" className="scroll-mt-20 border-t border-border py-14 md:py-20">
         <Container>
           <SectionHeading eyebrow="Industries" title="Browse by industry" />
           <ul className="mt-12 grid gap-px bg-border md:grid-cols-2 lg:grid-cols-3">
@@ -86,18 +128,16 @@ export default function AcademyPage() {
         </Container>
       </section>
 
-      <section className="border-t border-border bg-secondary/60 py-20 md:py-24">
-        <Container>
-          <SectionHeading eyebrow="Latest" title="Recently published" />
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {latest.map((a) => (
-              <ArticleCard key={a.slug} article={a} />
-            ))}
+      <section className="bg-ink text-ivory">
+        <Container className="grid items-center gap-10 py-14 md:grid-cols-2">
+          <div>
+            <p className="eyebrow text-gold-soft">Heiridium Publishing</p>
+            <h2 className="my-5 text-4xl font-semibold md:text-5xl">Read more from Robert Bice and Mark Gilbaugh.</h2>
+            <ButtonLink href="/publishing" className="bg-gold-soft font-semibold hover:bg-[#edcf90]">Explore all three books</ButtonLink>
           </div>
+          <FeaturedShelf />
         </Container>
       </section>
-
-      <CtaBand />
     </>
   )
 }

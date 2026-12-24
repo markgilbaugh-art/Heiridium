@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   })
 }
 
-export function relatedFor(article: Article) {
+function relatedFor(article: Article) {
   const explicit = (article.relatedArticles ?? []).map((s) => getArticle(s)).filter((a) => a !== undefined)
   const sameTopic = getArticlesForTopic(article.topic).filter((a) => a.slug !== article.slug)
   const seen = new Set<string>()
