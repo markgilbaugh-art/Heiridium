@@ -12,6 +12,7 @@ import { buttonClasses } from './button-link'
 const advisoryNav = [
   { label: 'People', href: '/rebel-rob' },
   { label: 'Process', href: '/maverick-mark' },
+  { label: 'Experience', href: '/tiffany-gilbaugh' },
   { label: 'Solutions', href: '/solutions' },
   { label: 'Books', href: '/publishing' },
   { label: 'Academy', href: '/academy' },
@@ -34,7 +35,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-5 lg:px-8">
         <Logo />
 
-        <nav aria-label="Main" className="hidden lg:block">
+        <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center gap-8 text-sm">
             {navigation.map((item) =>
               'children' in item ? (
@@ -87,7 +88,7 @@ export function SiteHeader() {
           </Link>
           <button
             type="button"
-            className="inline-flex size-12 items-center justify-center lg:hidden"
+            className="inline-flex size-12 items-center justify-center xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((v) => !v)}
@@ -99,7 +100,7 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-ivory/10 bg-ink lg:hidden">
+        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-ivory/10 bg-ink xl:hidden">
           <ul className="flex flex-col px-5 py-4 text-lg">
             {navigation.map((item) =>
               'children' in item ? (

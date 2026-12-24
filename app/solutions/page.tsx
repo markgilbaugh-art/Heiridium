@@ -59,6 +59,7 @@ export default function SolutionsPage() {
           <div className="flex flex-wrap gap-6 font-medium text-gold-soft underline underline-offset-4">
             <Link href="/rebel-rob">Rebel Rob · People →</Link>
             <Link href="/maverick-mark">Maverick Mark · Process →</Link>
+            <Link href="/tiffany-gilbaugh">Tiffany Gilbaugh · Experience →</Link>
           </div>
         </Container>
       </section>

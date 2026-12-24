@@ -6,8 +6,8 @@ import { Container } from '@/components/site/sections'
 import { pageMetadata } from '@/lib/site'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'About Heiridium | Robert Bice and Mark Gilbaugh',
-  description: 'Meet Robert Bice and Mark Gilbaugh. Learn how Heiridium helps business owners coach their teams, simplify daily work and choose the right technology.',
+  title: 'About Heiridium | Our Advisory Team',
+  description: 'Meet Robert Bice, Mark Gilbaugh and Tiffany Gilbaugh. Learn how Heiridium helps owners lead teams, simplify work and improve client communication.',
   path: '/about',
   image: '/images/advisory/workshop.webp',
 })
@@ -31,6 +31,15 @@ const advisors = [
     href: '/maverick-mark',
     link: 'Work with Mark',
   },
+  {
+    name: 'Tiffany Gilbaugh',
+    role: 'Virtual Chief Experience Officer',
+    image: null,
+    question: 'Does your customer know what happens next?',
+    bio: 'Tiffany draws on her real estate experience to help teams spot missed updates, smooth out handoffs and follow through on promises to clients.',
+    href: '/tiffany-gilbaugh',
+    link: 'Work with Tiffany',
+  },
 ]
 
 export default function AboutPage() {
@@ -47,7 +56,7 @@ export default function AboutPage() {
               When every decision lands on your desk, your team may need clearer expectations, a simpler process or both. We help you work out which one to fix first.
             </p>
             <ButtonLink href="#advisors" className="bg-gold-soft font-semibold hover:bg-[#edcf90]">
-              Meet Rob and Mark ↓
+              Meet your advisors ↓
             </ButtonLink>
           </div>
           <div className="relative aspect-[4/3] border-b-4 border-gold">
@@ -59,12 +68,14 @@ export default function AboutPage() {
       <section id="advisors" className="scroll-mt-20 py-16 md:py-24">
         <Container>
           <p className="eyebrow">Your advisors</p>
-          <h2 className="mt-3 text-4xl font-semibold text-ink md:text-5xl">Two questions we bring to every business</h2>
-          <div className="mt-10 grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <h2 className="mt-3 text-4xl font-semibold text-ink md:text-5xl">Three questions we bring to every business</h2>
+          <div className="mt-10 grid gap-10 lg:grid-cols-3">
             {advisors.map((advisor) => (
               <article key={advisor.name} className="flex flex-col border-t border-gold pt-7">
                 <div className="flex flex-wrap items-center gap-5">
-                  <Image src={advisor.image} alt="" width={220} height={208} className="w-28" />
+                  {advisor.image ? <Image src={advisor.image} alt="" width={220} height={208} className="w-28" /> : (
+                    <span aria-hidden="true" className="grid aspect-[220/208] w-28 place-items-center rounded-full bg-ink font-serif text-4xl text-gold-soft">TG</span>
+                  )}
                   <div>
                     <h3 className="text-3xl font-semibold text-ink">{advisor.name}</h3>
                     <p className="mt-1 text-sm font-medium">{advisor.role}</p>
@@ -101,6 +112,10 @@ export default function AboutPage() {
             <div className="border-t border-gold pt-5">
               <h3 className="text-2xl font-semibold">Rob looks at the handoff.</h3>
               <p className="mt-2 leading-relaxed">Who can recommend a plan? Give that person a clear rule for moving forward and an example of when to ask for help.</p>
+            </div>
+            <div className="border-t border-gold pt-5">
+              <h3 className="text-2xl font-semibold">Tiffany looks at the reply.</h3>
+              <p className="mt-2 leading-relaxed">After the client submits the form, do they know who will call, when to expect a reply and what to have ready?</p>
             </div>
             <Link href="/solutions" className="inline-block font-semibold underline decoration-gold underline-offset-8">Explore joint solutions →</Link>
           </div>
