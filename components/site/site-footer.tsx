@@ -42,6 +42,7 @@ export function SiteFooter() {
               links={[
                 { label: 'All guides', href: '/academy' },
                 ...topics.map((t) => ({ label: t.name, href: `/academy/topics/${t.slug}` })),
+                { label: 'Case studies', href: '/case-studies' },
                 { label: 'About Heiridium', href: '/about' },
               ]}
             />

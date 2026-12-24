@@ -91,6 +91,7 @@ export default function AboutPage() {
             <p className="mt-5 max-w-lg text-lg leading-relaxed">
               A financial services firm asked clients for roughly 160 details before work could begin. The first decision was much smaller. Which plan fit the client? Four answers could point the team in the right direction.
             </p>
+            <Link href="/case-studies#intake" className="mt-5 inline-block font-semibold underline decoration-gold underline-offset-4">Read the intake case study →</Link>
           </div>
           <div className="space-y-6">
             <div className="border-t border-gold pt-5">

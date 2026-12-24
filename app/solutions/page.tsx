@@ -22,6 +22,7 @@ export default function SolutionsPage() {
               What keeps landing <em className="text-gold-soft">back on your desk?</em>
             </h1>
             <p className="mt-6 max-w-lg text-lg">Choose the statement that sounds most like your week. We’ll show you where to start and what you’ll take away.</p>
+            <Link href="/case-studies" className="mt-6 inline-block font-semibold text-gold-soft underline underline-offset-4">Explore business case studies →</Link>
           </div>
           <nav aria-label="Find an engagement" className="divide-y divide-gold-soft/35 border-y border-gold-soft/35">
             {engagements.map((item, index) => (
