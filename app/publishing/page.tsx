@@ -41,7 +41,9 @@ export default async function PublishingPage({
         {featuredBooks.map((item) => (
           <article key={item.slug} className="flex flex-col items-start border-t border-gold pt-6">
             <p className="eyebrow text-[#79551b]">{item.theme}</p>
-            <h2 className="my-4 text-4xl font-semibold">{item.title}</h2>
+            <h2 className="my-4 text-4xl font-semibold">{item.slug === 'mission-first-development' ? (
+              <Link href="/mission-first-development" className="underline decoration-gold decoration-1 underline-offset-4">{item.title}</Link>
+            ) : item.title}</h2>
             <p className="font-semibold">By {item.author}</p>
             {item.subtitle && <p className="mt-3 font-serif text-2xl leading-tight italic">{item.subtitle}</p>}
             <p className="my-6">{item.description}</p>
