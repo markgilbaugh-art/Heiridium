@@ -15,7 +15,7 @@ const advisoryNav = [
   { label: 'Solutions', href: '/solutions' },
   { label: 'Books', href: '/publishing' },
   { label: 'Academy', href: '/academy' },
-  { label: 'About', href: '/#team' },
+  { label: 'About', href: '/about' },
 ]
 
 export function SiteHeader() {
