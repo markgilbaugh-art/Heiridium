@@ -14,12 +14,13 @@ const advisoryNav = [
   { label: 'Process', href: '/maverick-mark' },
   { label: 'Solutions', href: '/solutions' },
   { label: 'Books', href: '/publishing' },
+  { label: 'Academy', href: '/academy' },
   { label: 'About', href: '/#team' },
 ]
 
 export function SiteHeader() {
   const pathname = usePathname()
-  const advisory = pathname === '/' || advisoryNav.some((item) => item.href === pathname)
+  const advisory = pathname === '/' || pathname.startsWith('/academy/') || advisoryNav.some((item) => item.href === pathname)
   const navigation: readonly (typeof mainNav[number] | { label: string; href: string })[] = advisory ? advisoryNav : mainNav
   const cta = advisory ? { label: 'Assess My Business', href: '/#assessment' } : CONSULT_CTA
   const [open, setOpen] = useState(false)
