@@ -1,4 +1,4 @@
-import { featuredBooks } from '@/lib/content/featured-books'
+import { featuredBookPath, featuredBooks } from '@/lib/content/featured-books'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ButtonLink } from '@/components/site/button-link'
@@ -110,7 +110,7 @@ export default function PeoplePage() {
           <h2 className="mt-3 text-5xl font-semibold">{book.title}</h2>
           <p className="mt-2 font-semibold">By {book.author}</p>
           <p className="my-5 max-w-xl font-serif text-2xl leading-tight italic">{book.subtitle}</p>
-          <ButtonLink href={`/publishing?book=${book.slug}#updates`} variant="ink">Get pre-order updates →</ButtonLink>
+          <ButtonLink href={featuredBookPath(book.slug)} variant="ink">Explore the book →</ButtonLink>
         </div>
       </Container>
     </>

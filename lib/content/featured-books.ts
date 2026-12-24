@@ -27,3 +27,7 @@ export const featuredBooks = [
     description: 'How do you teach a standard that everyone assumes is obvious? Robert Bice shows managers how to talk openly about punctuality, recognize theft and give new employees the confidence to speak up and lead.',
   },
 ]
+
+export function featuredBookPath(slug: string) {
+  return slug === 'rebel-rob-hr' ? '/teach-them-to-steal' : `/${slug}`
+}

@@ -25,6 +25,7 @@ const staticRoutes = [
   '/publishing',
   '/mission-first-development',
   '/the-maverick-imperative',
+  '/teach-them-to-steal',
   '/books',
   '/academy',
   '/about',

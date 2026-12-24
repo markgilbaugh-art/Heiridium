@@ -4,7 +4,7 @@ import { PublishingLogo } from '@/components/books/publishing-logo'
 import { BookUpdatesForm } from '@/components/forms/book-updates-form'
 import { ButtonLink } from '@/components/site/button-link'
 import { Container } from '@/components/site/sections'
-import { featuredBooks } from '@/lib/content/featured-books'
+import { featuredBookPath, featuredBooks } from '@/lib/content/featured-books'
 import { pageMetadata } from '@/lib/site'
 
 export const metadata = pageMetadata({
@@ -41,9 +41,9 @@ export default async function PublishingPage({
         {featuredBooks.map((item) => (
           <article key={item.slug} className="flex flex-col items-start border-t border-gold pt-6">
             <p className="eyebrow text-[#79551b]">{item.theme}</p>
-            <h2 className="my-4 text-4xl font-semibold">{item.slug === 'mission-first-development' || item.slug === 'the-maverick-imperative' ? (
-              <Link href={`/${item.slug}`} className="underline decoration-gold decoration-1 underline-offset-4">{item.title}</Link>
-            ) : item.title}</h2>
+            <h2 className="my-4 text-4xl font-semibold">
+              <Link href={featuredBookPath(item.slug)} className="underline decoration-gold decoration-1 underline-offset-4">{item.title}</Link>
+            </h2>
             <p className="font-semibold">By {item.author}</p>
             {item.subtitle && <p className="mt-3 font-serif text-2xl leading-tight italic">{item.subtitle}</p>}
             <p className="my-6">{item.description}</p>
